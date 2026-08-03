@@ -1,36 +1,26 @@
 import os
-import pypsa
-import scipy.io
-import seaborn as sns
-from scipy.io import loadmat
-from sklearn.metrics import pairwise_distances
-from sklearn.preprocessing import StandardScaler
-from sklearn.decomposition import PCA
-from qiskit_optimization import QuadraticProgram
-from sklearn.manifold import TSNE
-import itertools
-import time
 import json
+import time
+import zipfile
 from collections import defaultdict
-from qiskit.primitives import Sampler
-import os
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
-from tqdm import tqdm
-import scipy.io
 import pypsa
-from sklearn.metrics import pairwise_distances
-from sklearn.manifold import TSNE
-from qiskit_optimization import QuadraticProgram
-from qiskit_optimization.algorithms import MinimumEigenOptimizer
+import scipy.io
+import seaborn as sns
+from pandas.plotting import parallel_coordinates
+from qiskit.primitives import Sampler
 from qiskit_algorithms import QAOA
 from qiskit_algorithms.optimizers import COBYLA
-from qiskit.algorithms.minimum_eigensolvers import QAOA, NumPyMinimumEigensolver
-from qiskit.algorithms.optimizers import COBYLA
+from qiskit_optimization import QuadraticProgram
 from qiskit_optimization.algorithms import MinimumEigenOptimizer
-from pandas.plotting import parallel_coordinates
+from sklearn.decomposition import PCA
+from sklearn.manifold import TSNE
+from sklearn.metrics import pairwise_distances
+from sklearn.preprocessing import StandardScaler
+from tqdm import tqdm
 
 os.environ['OMP_NUM_THREADS'] = '1'
 
@@ -217,9 +207,6 @@ def compute_day_weights(full_features, rep_days):
         closest_rep = rep_days[np.argmin(distances)]
         rep_day_weights[closest_rep] += 1
     return rep_day_weights
-
-from collections import defaultdict
-
 
 def build_pypsa_network(network_data, load_profiles, wind_profiles, rep_days, hydro_series, day_weights=None):
     n = pypsa.Network()

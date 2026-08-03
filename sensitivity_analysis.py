@@ -1,29 +1,26 @@
 import os
+import json
+import time
+import zipfile
+from itertools import combinations
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pypsa
 import scipy.io
 import seaborn as sns
-from scipy.io import loadmat
-from sklearn.metrics import pairwise_distances
-from sklearn.preprocessing import StandardScaler
-from sklearn.decomposition import PCA
-from qiskit_optimization import QuadraticProgram
 from sklearn.manifold import TSNE
-import itertools
-import time
-from itertools import combinations
-import json
 from qiskit.primitives import Sampler
-import matplotlib.pyplot as plt
-import seaborn as sns
-from tqdm import tqdm
 from qiskit_algorithms import QAOA
 from qiskit_algorithms.optimizers import COBYLA
-from qiskit.algorithms.minimum_eigensolvers import QAOA, NumPyMinimumEigensolver
+from qiskit_optimization import QuadraticProgram
 from qiskit_optimization.algorithms import MinimumEigenOptimizer
+from sklearn.decomposition import PCA
+from sklearn.metrics import pairwise_distances
+from sklearn.preprocessing import StandardScaler
+from tqdm import tqdm
 from pandas.plotting import parallel_coordinates
-from itertools import combinations
 
 os.environ['OMP_NUM_THREADS'] = '1'
 
